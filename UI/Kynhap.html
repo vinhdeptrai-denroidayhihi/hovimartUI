@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập / Đăng ký</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff7b00 0%, #ff9500 50%, #ffb347 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 165, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #ff7b00;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .form-container {
+            position: relative;
+        }
+
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff7b00;
+            box-shadow: 0 0 15px rgba(255, 123, 0, 0.2);
+            background: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff7b00, #ff9500);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #e66a00, #e68500);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 123, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .toggle-btn {
+            background: transparent;
+            color: #ff7b00;
+            border: 2px solid #ff7b00;
+            margin-top: 20px;
+        }
+
+        .toggle-btn:hover {
+            background: #ff7b00;
+            color: white;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: #ff7b00;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: #666;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+
+        .divider span {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-btn:hover {
+            border-color: #ff7b00;
+            background: rgba(255, 123, 0, 0.05);
+        }
+
+        .terms {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+
+        .terms a {
+            color: #ff7b00;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .logo h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>HoVi-Mart</h1>
+            <p></p>
+        </div>
+
+        <div class="form-container">
+            <!-- Form Đăng nhập -->
+            <div id="loginForm" class="form active">
+                <form>
+                    <div class="form-group">
+                        <label for="loginEmail">Email hoặc tên đăng nhập</label>
+                        <input type="email" id="loginEmail" placeholder="Nhập email của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mật khẩu</label>
+                        <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
+                    </div>
+                    <button type="submit" class="btn">Đăng nhập</button>
+                    <div class="forgot-password">
+                        <a href="#" onclick="showForgotPassword()">Quên mật khẩu?</a>
+                    </div>
+                </form>
+
+                <div class="divider">
+                    <span>hoặc</span>
+                </div>
+
+                <div class="social-login">
+                    <button class="social-btn" onclick="loginWithGoogle()">
+                        <span style="color: #4285f4;">G</span> Google
+                    </button>
+                    <button class="social-btn" onclick="loginWithFacebook()">
+                        <span style="color: #1877f2;">f</span> Facebook
+                    </button>
+                </div>
+
+                <button type="button" class="btn toggle-btn" onclick="toggleForm()">
+                    Chưa có tài khoản? Đăng ký ngay
+                </button>
+            </div>
+
+            <!-- Form Đăng ký -->
+            <div id="registerForm" class="form">
+                <form>
+                    <div class="form-group">
+                        <label for="registerName">Họ và tên</label>
+                        <input type="text" id="registerName" placeholder="Nhập họ và tên" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="Nhập email của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Mật khẩu</label>
+                        <input type="password" id="registerPassword" placeholder="Tạo mật khẩu mạnh" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Xác nhận mật khẩu</label>
+                        <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+                    </div>
+                    <button type="submit" class="btn">Đăng ký tài khoản</button>
+                </form>
+
+                <div class="terms">
+                    Bằng cách đăng ký, bạn đồng ý với 
+                    <a href="#" onclick="showTerms()">Điều khoản dịch vụ</a> và 
+                    <a href="#" onclick="showPrivacy()">Chính sách bảo mật</a> của chúng tôi.
+                </div>
+
+                <button type="button" class="btn toggle-btn" onclick="toggleForm()">
+                    Đã có tài khoản? Đăng nhập ngay
+                </button>
+            </div>
+
+            <!-- Form Quên mật khẩu -->
+            <div id="forgotForm" class="form">
+                <form>
+                    <div class="form-group">
+                        <label for="forgotEmail">Email khôi phục</label>
+                        <input type="email" id="forgotEmail" placeholder="Nhập email đã đăng ký" required>
+                    </div>
+                    <button type="submit" class="btn">Gửi liên kết khôi phục</button>
+                </form>
+
+                <button type="button" class="btn toggle-btn" onclick="showLogin()">
+                    Quay lại đăng nhập
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if (loginForm.classList.contains('active')) {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                document.querySelector('.logo p').textContent = 'Tạo tài khoản mới';
+            } else {
+                registerForm.classList.remove('active');
+                loginForm.classList.add('active');
+                document.querySelector('.logo p').textContent = 'Chào mừng bạn đến với HoVi-Mart';
+            }
+        }
+
+        function showForgotPassword() {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('forgotForm').classList.add('active');
+            document.querySelector('.logo p').textContent = 'Khôi phục mật khẩu';
+        }
+
+        function showLogin() {
+            document.getElementById('forgotForm').classList.remove('active');
+            document.getElementById('loginForm').classList.add('active');
+            document.querySelector('.logo p').textContent = 'Chào mừng bạn trở lại';
+        }
+
+        function loginWithGoogle() {
+            alert('Tính năng đăng nhập bằng Google sẽ được tích hợp');
+        }
+
+        function loginWithFacebook() {
+            alert('Tính năng đăng nhập bằng Facebook sẽ được tích hợp');
+        }
+
+        function showTerms() {
+            alert('Điều khoản dịch vụ sẽ được hiển thị ở đây');
+        }
+
+        function showPrivacy() {
+            alert('Chính sách bảo mật sẽ được hiển thị ở đây');
+        }
+
+        // Xử lý form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Validation cơ bản
+                    const formData = new FormData(this);
+                    const formType = this.closest('.form').id;
+                    
+                    if (formType === 'registerForm') {
+                        const password = document.getElementById('registerPassword').value;
+                        const confirmPassword = document.getElementById('confirmPassword').value;
+                        
+                        if (password !== confirmPassword) {
+                            alert('Mật khẩu xác nhận không khớp!');
+                            return;
+                        }
+                        
+                        if (password.length < 6) {
+                            alert('Mật khẩu phải có ít nhất 6 ký tự!');
+                            return;
+                        }
+                        
+                        alert('Đăng ký thành công! Vui lòng kiểm tra email để xác thực tài khoản.');
+                    } else if (formType === 'loginForm') {
+                        alert('Đăng nhập thành công!');
+                    } else if (formType === 'forgotForm') {
+                        alert('Liên kết khôi phục đã được gửi đến email của bạn!');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

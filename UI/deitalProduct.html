@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+    
+body {
+  background-color:#F68B1E !important;
+}
+.main-content {
+    background: #fff;
+    padding: 20px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+}
+
+.product-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.current-price {
+  color: red;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+
+.old-price {
+  text-decoration: line-through;
+  color: gray;
+  margin-left: 10px;
+  font-size: 1rem;
+}
+
+.discount {
+  color: #f68b1e;
+  font-weight: bold;
+  margin-left: 5px;
+  background-color: #fef3e9;
+  padding: 2px 8px; 
+  border-radius: 4px;
+}
+@media (max-width: 576px){
+  .table, .nav-tabs{
+    font-size: 13px;
+  }
+}
+
+    @media (min-width: 777px) {
+#mainImage {
+  width: 600px;
+  height: 520px;
+  border-radius: 10px;
+transition: all;
+}
+#mainImage {
+  display: block;
+  max-width: 100%;
+  transition: transform 0.5s ease;
+}
+
+    }
+.classify {
+  max-width: 80px;
+  max-height: 80px;
+  padding: 5px;
+  object-fit: cover;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border 0.2s ease-in-out;
+}
+
+.classify.active {
+  border-color: #f68b1e; /* ảnh đang được chọn có viền màu cam */
+}
+.thumb {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid #ddd; 
+  transition: border 0.3s; 
+}
+
+.thumb:hover,
+.thumb.active { 
+  border: 2px solid #f68b1e;
+}
+
+
+.btn-buy {
+  background: #f68b1e !important;
+  color: #fff !important;
+  font-weight: bold;
+  padding: 12px 50px;
+  border: none; 
+}
+
+.btn-buy:hover {
+  background: #e57a1d; 
+}
+
+
+.btn-outline-secondary:hover {
+  
+  background: #fff;
+  color: #6c757d;
+  border-color: #6c757d;
+}
+
+
+
+
+.nav-tabs .nav-link {
+  color: #333;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.nav-tabs .nav-link:hover {
+  text-decoration: none;
+  text-underline-offset: 4px;
+  color: #f68b1e;
+  border: none;
+}
+
+  .quantity-control {
+    max-width: 120px; /* thu gọn chiều rộng */
+  }
+  .quantity-control button {
+    width: 32px; /* nút vuông gọn */
+    height: 32px;
+    padding: 0;
+    font-size: 14px;
+  }
+  .quantity-control input {
+    height: 32px;
+    font-size: 14px;
+    padding: 0;
+  }
+
+
+
+.nav-tabs .nav-link.active {
+  font-weight: bold;
+  text-decoration: none;
+  color: #f68b1e;
+  border-bottom: 2px solid #f68b1e; 
+}
+
+.section-title {
+  background: #f68b1e;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+
+.score {
+  font-size: 2rem;
+  font-weight: bold;
+  color: red;
+}
+
+.review-img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.favorite-checkbox-hidden {
+    display: none;
+}
+
+
+.favorite-label {
+    cursor: pointer;
+    font-size: 1rem; 
+    color: #333; 
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+
+.heart-icon {
+    display: inline-block;
+    font-size: 1.5rem; 
+    line-height: 1; 
+    color: #F68B1E; 
+    transition: color 0.3s ease;
+}
+
+ .heart-icon {
+    font-size: 24px;
+    color: #fd7e14; /* xám mặc định */
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+  }
+  .heart-icon.active {
+    color: #fd7e14; /* cam khi chọn */
+    transform: scale(1.2);
+  }
+#favorite-checkbox {
+    display: none;
+  }
+  
+    .overflow-auto {
+      scroll-behavior: smooth;
+    }
+
+    .overflow-auto::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .scroll-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 70%;
+      border: none !important;
+      background-color: rgba(0, 0, 0, 0.5) !important;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease, background-color 0.3s ease;
+    }
+
+  </style>
+</head>
+
+<body >
+   <video autoplay muted loop id="bgVideo" style="position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1;">
+    <source src="../images/video.mp4" type="video/mp4">
+
+  </video>
+     <div id="navbar"></div>
+  <div class="container">
+
+  <div class="main-content p-4 rounded-1">
+    <main class="container ">
+      <div class="row product-detail-container p-0 p-md-4 rounded shadow-sm flex-column flex-lg-row">
+        <!-- hình ảnh -->
+        <section class="col-12 col-lg-6 text-center text-md-start">
+          <div class="overflow-hidden rounded border border-2">
+            <img id="mainImage" src="./1.webp" alt="Sản phẩm Itel City 100"
+              class="img-fluid mx-auto mb-3 product-main-image"
+              style="min-height: 50px; max-height: 500px;">
+          </div>
+          <div class="position-relative d-flex justify-content-center">
+            <div class="d-flex justify-content-center justify-content-md-start gap-2 product-thumbnails overflow-auto w-75 mt-2">
+              <img src="../images/appliances.png" class="thumb rounded p-1 active" onclick="changeImage(this)">
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+              <img src="../images/appliances.png" class="thumb rounded p-1" onclick="changeImage(this)">
+            </div>
+            <button
+              class="scroll-btn left btn-dark rounded-circle opacity-50 position-absolute top-50 start-0 translate-middle-y"
+              data-target=".product-thumbnails"><i class="bi bi-chevron-left"></i></button>
+            <button
+              class="scroll-btn right btn-dark rounded-circle opacity-50 position-absolute top-50 end-0 translate-middle-y"
+              data-target=".product-thumbnails"><i class="bi bi-chevron-right"></i></button>
+          </div>
+
+          <div class="favorite-section my-3 p-3 rounded ">
+            <div class="d-flex align-items-center justify-content-start gap-2">
+              <input type="checkbox" id="favorite-checkbox">
+              <label class="favorite-label  d-flex align-items-center gap-2">
+                <i class="bi bi-heart heart-icon" id="heartIcon"></i>
+                <span class="favorite-text">Thêm vào yêu thích</span>
+              </label>
+            </div>
+          </div>
+        </section>
+        <!-- thông tin  -->
+        <section class="col-12 col-lg-6">
+          <div class="shop-info d-flex align-items-center justify-content-between mb-3 p-3 border rounded">
+            <div class="d-flex align-items-center">
+              <img src="../images/appstore.svg" alt="Shop Avatar" class="rounded-circle me-2" style="width:40px; height:40px;">
+              <div>
+                <h6 class="fw-bold m-0">Lalila Land</h6>
+                <small class="text-muted">Online 2 giờ trước</small>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-light border d-flex align-items-center gap-1">
+                💬
+              </button>
+              <button class="btn btn-light border d-flex align-items-center gap-1">
+                Xem shop
+              </button>
+            </div>
+          </div>
+
+          <h1 class="product-title fs-4">itel City 100 7.65mm Slim Design 5200mah Android 128/4+8gb</h1>
+          <div class="d-flex align-items-center mb-2">
+            <span class="text-warning">★★★★★</span>
+            <small class="ms-2">| 270 lượt bán | 50 đánh giá</small>
+          </div>
+
+          <div class="price-section mb-3">
+            <span class="current-price">222,798,777₫</span>
+            <span class="old-price">555,555,892₫</span>
+            <span class="discount">-14%</span>
+          </div>
+
+          <table class="table table-borderless align-middle">
+            <tbody>
+              <tr>
+                <th class="w-50 ">Vận chuyển :</th>
+                <td>Giao hàng trong 3-5 ngày</td>
+              </tr>
+              <tr>
+                <th>Phân loại :</th>
+                <td>
+                  <div class="d-flex gap-2 product-options flex-wrap">
+                    <!-- <img src="./1.webp" alt="Bản 1" class="classify active" data-variant="1">
+          <img src="./2.webp" alt="Bản 2" class="classify" data-variant="2"> -->
+
+                    <span class="classify active" data-variant="1">Promax</span>
+                    <span class="classify" data-variant="2">Pro</span>
+                    <span class="classify" data-variant="3">Thường</span>
+                    <span class="classify" data-variant="3">Thường</span>
+                    <span class="classify" data-variant="3">Thường</span>
+                    <span class="classify" data-variant="3">Thường</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>Số lượng :</th>
+                <td>
+                  <div class="input-group quantity-control">
+                    <button class="btn btn-outline-secondary border-1 " style="border: 1px solid #dee2e6; "
+                      type="button" id="btn-minus">-</button>
+                    <input type="text" id="quantity-input" class="form-control text-center" value="1" min="1" readonly>
+                    <button class="btn btn-outline-secondary border-1 " style="border: 1px solid #dee2e6; "
+                      type="button" id="btn-plus">+</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>Chính sách đổi trả:</th>
+                <td>Đổi trả trong vòng 3 ngày</td>
+              </tr>
+              <tr>
+                <th></th>
+                <td class="w-100">
+                  <div class="d-flex gap-2 flex-column flex-lg-row text-center ">
+                    <button
+                      class="btn btn-outline-secondary justify-content-center d-flex align-items-center gap-2 text-nowrap">
+                      Thêm vào giỏ hàng
+                    </button>
+                    <button class="btn btn-buy d-flex justify-content-center align-items-center gap-2 text-nowrap"
+                      style="max-height: 40px;">
+                      Mua hàng
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </section>
+      </div>
+    </main>
+    <!-- thông tin chi tiết -->
+    <footer class="container my-4">
+      <ul class="nav nav-tabs mt-4 justify-content-center">
+        <li class="nav-item w-25 text-center border-start border-end mb-2"><a class="nav-link" href="#desc">Mô tả sản
+            phẩm</a></li>
+        <li class="nav-item w-25 text-center border-start border-end mb-2"><a class="nav-link" href="#ingredient">Thành
+            phần</a></li>
+        <li class="nav-item w-25 text-center border-start border-end mb-2"><a class="nav-link" href="#usage">Công
+            dụng</a></li>
+        <li class="nav-item w-25 text-center border-start border-end mb-2"><a class="nav-link" href="#howto">Cách
+            dùng</a></li>
+      </ul>
+      <div class="product-info-sections ">
+        <div id="desc" class="mb-5">
+          <div class="section-title rounded-1">Mô tả sản phẩm</div>
+          <textarea name="" id="" class="border-0 w-100" disabled style="text-align: start; white-space: pre-line;">
+              jjjjjjjj 
+              -jfj
+            </textarea>
+        </div>
+
+        <div id="ingredient" class="mb-5">
+          <div class="section-title">Thành phần</div>
+          <textarea name="" id="" class="border-0 w-100" disabled style="text-align: start; white-space: pre-line;">
+              jjjjjjjj 
+              -jfj
+            </textarea>
+        </div>
+      </div>
+
+      <div id="usage" class="mb-5">
+        <div class="section-title">Công dụng</div>
+        <textarea name="" id="" class="border-0 w-100" disabled style="text-align: start; white-space: pre-line;">
+              jjjjjjjj 
+              -jfj
+            </textarea>
+      </div>
+
+      <div id="howto" class="mb-5">
+        <div class="section-title">Cách dùng</div>
+        <textarea name="" id="" class="border-0 w-100" disabled style="text-align: start; white-space: pre-line;">
+              jjjjjjjj 
+              -jfj
+            </textarea>
+      </div>
+  </div>
+  <!-- bình luận -->
+  <div class="review-box p-3 bg-white rounded-1 shadow-sm mt-5">
+    <h2 class="mb-3">Đánh giá sản phẩm</h2>
+    <div class="d-flex align-items-center mb-3">
+      <div class="me-3 text-center">
+        <span class="score">5.0</span> <small>trên 5</small>
+        <div class="text-warning fs-4">★★★★★</div>
+      </div>
+      <div class="flex-grow-1">
+        <div class="btn-group flex-wrap">
+          <button class="btn btn-sm btn-outline-danger rounded-0 active">Tất cả</button>
+          <button class="btn btn-sm btn-outline-secondary">5 sao (2)</button>
+          <button class="btn btn-sm btn-outline-secondary">4 sao (0)</button>
+          <button class="btn btn-sm btn-outline-secondary">3 sao (0)</button>
+          <button class="btn btn-sm btn-outline-secondary">2 sao (0)</button>
+          <button class="btn btn-sm btn-outline-secondary">1 sao (0)</button>
+          <button class="btn btn-sm btn-outline-secondary">Có bình luận (0)</button>
+          <button class="btn btn-sm btn-outline-secondary">Có hình ảnh / video (0)</button>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <article class="review-item mb-4">
+      <div class="d-flex align-items-center mb-2">
+        <img src="./avt.png" alt="avatar" class="rounded-circle me-2" width="40" height="40">
+        <div>
+          <strong>Lê Thị Thúy</strong>
+          <span class="text-warning">★★★★★</span><br>
+          <small class="text-muted">2025-08-18 13:38 • Phân loại hàng: Bản 1</small>
+        </div>
+      </div>
+      <p>Hàng giống như mô tả, màu đẹp. Chất lượng tốt. Giao hàng nhanh, rẻ hơn mua bên ngoài cửa hàng</p>
+      <div class="d-flex gap-2">
+        <img src="../images/appliances.png" class="review-img">
+        <img src="../images/appliances.png" class="review-img">
+      </div>
+    </article>
+    <hr>
+    <article class="review-item mb-4">
+      <div class="d-flex align-items-center mb-2">
+        <img src="../images/appliances.png" alt="avatar" class="rounded-circle me-2" width="40" height="40">
+        <div>
+          <strong>Lê Thị Thúy</strong>
+          <span class="text-warning">★★★★★</span><br>
+          <small class="text-muted">2025-08-18 13:38 • Phân loại hàng: Bản 2</small>
+        </div>
+      </div>
+      <p>Rất hài lòng, đóng gói chắc chắn, sản phẩm xịn sò.</p>
+    </article>
+  </div>
+  </footer>
+  
+  
+  </div>
+</div>
+<footer>
+    <div id="footer"></div>
+     <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+  </script>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+    crossorigin="anonymous"></script>
+
+  <script>
+    
+    // function changeImage(el) {
+    //   document.getElementById("mainImage").src = el.src;
+    //   document.querySelectorAll(".thumb").forEach(img => {
+    //     img.classList.remove("active");
+    //   });
+    //   el.classList.add("active");
+    // }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const quantityInput = document.getElementById('quantity-input');
+      const btnPlus = document.getElementById('btn-plus');
+      const btnMinus = document.getElementById('btn-minus');
+
+
+      btnPlus.addEventListener('click', () => {
+        let currentValue = parseInt(quantityInput.value);
+        quantityInput.value = currentValue + 1;
+      });
+
+      btnMinus.addEventListener('click', () => {
+        let currentValue = parseInt(quantityInput.value);
+        if (currentValue > 1) {
+          quantityInput.value = currentValue - 1;
+        }
+      });
+    });
+
+    $(document).ready(function () {
+      $(".classify").click(function () {
+        // Bỏ class 'active' khỏi tất cả ảnh
+        $(".classify").removeClass("active");
+
+        // Thêm class 'active' vào ảnh vừa được click
+        $(this).addClass("active");
+
+      });
+    });
+    //icon yêu thích
+    const heartIcon = document.getElementById('heartIcon');
+    heartIcon.addEventListener('click', function () {
+      this.classList.toggle('active');
+      if (this.classList.contains('active')) {
+        this.classList.remove('bi-heart');
+        this.classList.add('bi-heart-fill');
+      } else {
+        this.classList.remove('bi-heart-fill');
+        this.classList.add('bi-heart');
+      }
+    });
+    //thanh scoll
+document.querySelectorAll(".scroll-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = document.querySelector(btn.dataset.target); 
+    const direction = btn.classList.contains("left") ? -300 : 300;
+    target.scrollBy({ left: direction, behavior: "smooth" });
+  });
+});
+// navbar
+ fetch("navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+      });
+//
+  const mainImage = document.getElementById("mainImage");
+const thumbnails = document.querySelectorAll(".product-thumbnails img");
+let currentIndex = 0;
+
+function changeImage(el) {
+  const newSrc = el.getAttribute("src");
+  const newIndex = Array.from(thumbnails).indexOf(el);
+
+  if (newIndex === currentIndex) return; // nếu bấm lại cùng ảnh thì bỏ qua
+
+  const direction = newIndex > currentIndex ? 1 : -1;
+
+  // cập nhật trạng thái active cho thumbnail
+  thumbnails.forEach(img => img.classList.remove("active"));
+  el.classList.add("active");
+
+  // animation đổi ảnh
+  mainImage.style.transition = "none";
+  mainImage.style.transform = `translateX(${100 * direction}%)`;
+  mainImage.src = newSrc;
+
+  requestAnimationFrame(() => {
+    mainImage.style.transition = "transform 0.5s ease";
+    mainImage.style.transform = "translateX(0)";
+  });
+
+  currentIndex = newIndex;
+}
+
+  </script>
+</body>
+
+</html>

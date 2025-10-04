@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hovi Mart - Flash Sale</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <style>
+    /* Navbar custom */
+    .navbar-custom {
+      background-color: #F7F6F5;
+      padding: 5px 20px;
+    }
+
+    .search-btn {
+      background-color: #ff6600;
+      color: #fff;
+      border: none;
+      box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .search-btn:hover {
+      background-color: #e65c00;
+    }
+
+    .nav-icons i {
+      font-size: 18px;
+      margin-right: 5px;
+    }
+
+    .offcanvas-header {
+      border-bottom: 1px solid #ddd;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+      margin-top: 0;
+      left: -30px !important;
+    }
+
+    .offcanvas-body a {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 16px;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .offcanvas-body a i {
+      font-size: 20px;
+      margin-right: 10px;
+    }
+
+    .navbar-brand img {
+      max-height: 90px;
+      height: auto;
+      width: auto;
+    }
+
+    /* sảm phẩm  */
+    .add-cart-btn {
+      background-color: #F68B1E;
+      color: #fff;
+      border: none;
+      padding: 4px 8px;
+      /* padding trên-dưới = 4px, trái-phải = 8px */
+      border-radius: 4px;
+      width: 100%;
+      font-size: 13px;
+      /* nhỏ chữ lại thêm */
+      margin-top: 4px;
+      line-height: 1.2;
+      /* giữ text không giãn quá cao */
+    }
+
+    .add-cart-btn:hover {
+      background-color: #e67a14;
+      /* đổi sang cam đậm hơn khi hover */
+    }
+
+    /* đánh giá sao cho sản phẩm */
+    .product-stars {
+      color: #ffcc00;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    /* css cho a?nh */
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      /* tất cả ảnh cao 180px */
+      object-fit: contain;
+      /* giữ tỷ lệ ảnh, không méo */
+      background: #fff;
+      /* nền trắng cho đẹp */
+      padding: 8px;
+    }
+
+
+    /* Sidebar giống mẫu */
+    .sidebar-filters {
+      background: #fff;
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      border-left: 6px solid #ff6600;
+      max-height: calc(100vh - 140px);
+      overflow: auto;
+      position: sticky;
+      top: 80px;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    /* section title */
+    .filter-title {
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    /* small helper */
+    .filter-sub {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    /* express badge */
+    .express-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #fff6f0;
+      border: 1px solid #ffd1b8;
+      color: #ff6600;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    /* brand search */
+    .input-group-sm .form-control {
+      height: 34px;
+    }
+
+    /* price range layout */
+    .price-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .price-row input[type="number"] {
+      width: 48%;
+    }
+
+    /* double range controls */
+    .range-wrap {
+      position: relative;
+      height: 36px;
+      margin-top: 6px;
+    }
+
+    .range-wrap input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10px;
+      width: 100%;
+      background: transparent;
+      pointer-events: auto;
+    }
+
+    .range-track {
+      height: 6px;
+      background: #efefef;
+      border-radius: 6px;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .range-fill {
+      position: absolute;
+      height: 6px;
+      background: linear-gradient(90deg, #ff6600, #ff9a33);
+      border-radius: 6px;
+      top: 0;
+      left: 0;
+      width: 0%;
+    }
+
+    /* discount radios and small items */
+    .form-check {
+      margin-bottom: 8px;
+    }
+
+    /* rating stars */
+    .star-inline i {
+      color: #f6c04d;
+      margin-right: 2px;
+    }
+
+    /* size list */
+    .size-list {
+      max-height: 140px;
+      overflow: auto;
+      border: 1px solid #f0f0f0;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    /* buttons */
+    .btn-apply {
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    /* small meta */
+    .meta-small {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* tidy up mobile */
+    @media (max-width: 991px) {
+      .sidebar-filters {
+        position: static;
+        max-height: none;
+        border-left: none;
+        margin-bottom: 12px;
+      }
+    }
+
+    .scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .scroll::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    .scroll::-webkit-scrollbar-thumb {
+      background: #dddbdb;
+      border-radius: 10px;
+    }
+
+    .scroll::-webkit-scrollbar-thumb:hover {
+      background: #b6b5b5;
+    }
+
+    .flash-products::-webkit-scrollbar {
+      display: none;
+      /* Ẩn thanh cuộn trên mobile */
+    }
+
+    /* fix */
+    /* Flash Sale Header */
+    .flash-sale-header {
+      background-color: #e71300;
+      /* đỏ */
+      padding: 12px 20px;
+    }
+
+    .flash-sale-header h2 {
+      font-size: 28px;
+    }
+
+    .flash-sale-header .time-box {
+      background: #fff;
+      color: #e71300;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 16px;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    /* Flash Sale Tabs */
+    .flash-tabs {
+      list-style: none;
+      background: #3a3a3a;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .flash-tabs li {
+      flex: 1;
+    }
+
+    .flash-tabs .tab-link {
+      display: block;
+      padding: 8px 0;
+      /* nhỏ gọn hơn */
+      text-decoration: none;
+      color: #ccc;
+      transition: all 0.2s;
+    }
+
+    .flash-tabs .tab-time {
+      font-size: 16px;
+      /* giảm cỡ chữ */
+      font-weight: bold;
+    }
+
+    .flash-tabs .tab-status {
+      font-size: 12px;
+      /* nhỏ hơn */
+    }
+
+    .flash-tabs .tab-link.active {
+      background: #f44336;
+      /* đỏ */
+      color: #fff;
+    }
+
+    .flash-tabs .tab-link.active .tab-status {
+      color: #fff;
+    }
+
+    .flash-tabs .tab-link:hover {
+      background: #555;
+      color: #fff;
+    }
+
+
+
+
+    /* Tạo class riêng cho layout 5 cột */
+    .col-5th {
+      flex: 0 0 20%;
+      max-width: 20%;
+    }
+
+    /* Đảm bảo responsive khi xuống mobile */
+    @media (max-width: 768px) {
+      .col-5th {
+        flex: 0 0 50%;
+        /* 2 sản phẩm / dòng trên tablet */
+        max-width: 50%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .col-5th {
+        flex: 0 0 100%;
+        /* 1 sản phẩm / dòng trên mobile */
+        max-width: 100%;
+      }
+    }
+
+    .stars {
+      color: #f1c40f;
+      /* vàng */
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+
+
+
+    .flash-sale-wrapper .container {
+      background: #fff;
+      /* nền trắng bên trong */
+      border-radius: 6px;
+      /* bo góc nhẹ (tùy chọn) */
+      padding: 20px;
+    }
+
+    /* Khung nội dung chính */
+    .page-wrapper {
+
+      max-width: 1200px;
+      /* độ rộng tối đa */
+      margin: 0 auto;
+      /* căn giữa */
+      padding: 20px;
+
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      /* đổ bóng nhẹ */
+    }
+
+    /* Thêm khoảng trắng cho Flash Sales 🔥 */
+    .flash-header {
+      margin: 30px 0;
+      /* 30px trên và dưới */
+      padding: 20px;
+      /* thêm khoảng cách trong khung */
+      background: linear-gradient(to right, #ff6600, #ff0000);
+      color: white;
+      border-radius: 6px;
+    }
+
+    /* Thêm khoảng trắng cho Flash Sale Categories */
+    .flash-sale-categories {
+      margin: 40px 0;
+      /* 30px trên và dưới */
+    }
+
+
+
+    /* mới test */
+    /* --- Hiệu ứng cho card sản phẩm --- */
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* --- Nút chung --- */
+    .add-cart-btn {
+      background-color: #ff9800;
+      color: #fff;
+      border: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .add-cart-btn:hover {
+      background-color: #e68900;
+      /* đậm hơn khi hover */
+      transform: scale(1.03);
+    }
+
+    /* --- Giữ đường viền giữa 2 nút --- */
+    .add-cart-btn:first-child {
+      border-right: 1px solid #fff;
+    }
+
+    /* Icon wrapper */
+    .promo-icons {
+      display: flex;
+      justify-content: center;
+      /* căn giữa */
+      align-items: center;
+      gap: 40px;
+      /* khoảng cách giữa các item */
+      flex-wrap: wrap;
+      /* cho xuống dòng khi màn nhỏ */
+      margin: 30px 0;
+    }
+
+    /* Từng item */
+    .promo-item {
+      text-align: center;
+      flex: 0 0 20%;
+      /* 4 cột trên desktop */
+      max-width: 20%;
+    }
+
+    .promo-item img {
+      width: 80px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .promo-item p {
+      font-size: 14px;
+      color: #555;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Tablet */
+    @media (max-width: 768px) {
+      .promo-item {
+        flex: 0 0 45%;
+        /* 2 icon mỗi hàng */
+        max-width: 45%;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      .promo-item {
+        flex: 0 0 45%;
+        /* vẫn giữ 2 icon mỗi hàng */
+        max-width: 45%;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+      <video autoplay muted loop id="bgVideo" style="position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1;">
+    <source src="../images/video.mp4" type="video/mp4">
+
+  </video>
+
+  <header>
+    <div id="navbar"></div>
+    <script>
+      fetch("navbar.html")
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById("navbar").innerHTML = data;
+        });
+    </script>
+  </header>
+  <div class="container my-4">
+
+
+    <!-- Flash Sale Content Slide -->
+    <section id="flash-sale-section">
+      <div class="flash-banner mb-4 text-center">
+        <a href="#"><img src="../images/flashsale.png" class="image_flashsale img-fluid"
+          style="width: 100%; max-height: 500px;" alt=""></a>
+      </div>
+    </section>
+    <!-- Categories  -->
+    <!-- Categories -->
+    <section id="flash-sale-categories-section" class="mb-5 bg-white p-3">
+     
+        <h2 class="text-dark text-center fw-bold py-2" style="font-size: 2rem;">
+          Flash Sales Categories
+        </h2>
+      
+        <div class="row flash-categories mb-4 text-center">
+
+          <!-- SP1 -->
+          <div class="col-6 col-md-4 col-xl-2 mb-3">
+            <div class="card p-2 shadow-sm rounded-3">
+              <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center rounded">
+                <img src="./image copy 2.png" class="img-fluid" alt="Điện Thoại">
+              </div>
+              <p class="mt-2">Điện Thoại</p>
+            </div>
+          </div>
+
+          <!-- SP2 -->
+          <div class="col-6 col-md-4 col-xl-2 mb-3">
+            <div class="card p-2 shadow-sm rounded-3">
+              <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center rounded">
+                <img src="./imgs/image copy 8.png" class="img-fluid" alt="Quạt Mùa Hè">
+              </div>
+              <p class="mt-2">Quạt Mùa Hè</p>
+            </div>
+          </div>
+
+          <!-- SP3 -->
+          <div class="col-6 col-md-4 col-xl-2 mb-3">
+            <div class="card p-2 shadow-sm rounded-3">
+              <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center rounded">
+                <img src="./imgs/image copy 9.png" class="img-fluid" alt="Máy Tính Xách Tay">
+              </div>
+              <p class="mt-2">Máy Tính </p>
+            </div>
+          </div>
+
+          <!-- SP4 -->
+          <div class="col-6 col-md-4 col-xl-2 mb-3">
+            <div class="card p-2 shadow-sm rounded-3">
+              <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center rounded">
+                <img src="./image copy 5.png" class="img-fluid" alt="Mỹ Phẩm">
+              </div>
+              <p class="mt-2">Mỹ Phẩm</p>
+            </div>
+          </div>
+
+          <!-- SP5 -->
+          <div class="col-6 col-md-4 col-xl-2 mb-3">
+            <div class="card p-2 shadow-sm rounded-3">
+              <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center rounded">
+                <img src="./image copy 6.png" class="img-fluid" alt="Túi Xách">
+              </div>
+              <p class="mt-2">Túi Xách</p>
+            </div>
+          </div>
+
+          <!-- SP6 -->
+          <div class="col-6 col-md-4 col-xl-2 mb-3">
+            <div class="card p-2 shadow-sm rounded-3">
+              <div class="ratio ratio-1x1 bg-light d-flex align-items-center justify-content-center rounded">
+                <img src="./image copy 7.png" class="img-fluid" alt="Đồ Gia Dụng">
+              </div>
+              <p class="mt-2">Đồ Gia Dụng</p>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section>
+      <!-- FLASH SALE HEADER -->
+      <div class="flash-sale-header d-flex align-items-center p-3 rounded-3" style="background-color:#E61601;">
+        <div class="flash d-flex align-items-center">
+            <img class="me-1" style="font-size: 100px;" src="../images/flashsale.svg" alt="">
+            <h2 class=" text-white align-items-baseline fw-bold lh-1 text-nowrap fs-1 me-4">Flash Sales</h2>
+          </div>
+        <div class="d-flex gap-3">
+          <!-- Days -->
+          <div class="text-center">
+            <div class="time-box bg-white text-dark px-2 py-1  rounded fw-bold" style="font-size: 1.5rem;">03</div>
+          </div>
+          <!-- Hours -->
+          <div class="text-center">
+            <div class="time-box bg-white text-dark px-2 py-1 rounded fw-bold" style="font-size: 1.5rem;">05</div>
+          </div>
+          <!-- Minutes -->
+          <div class="text-center">
+            <div class="time-box bg-white text-dark px-2 py-1 rounded fw-bold" style="font-size: 1.5rem;">06</div>
+          </div>
+          <!-- Seconds -->
+          <div class="text-center">
+            <div class="time-box bg-white text-dark px-2 py-1 rounded fw-bold" style="font-size: 1.5rem;">06</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASH SALE TABS -->
+      <ul class="flash-tabs d-flex text-center m-0 p-0 bg-light mt-2">
+        <li class="flex-fill">
+          <a class="tab-link active d-block p-2" href="#">
+            <div class="tab-time">15:00</div>
+            <div class="tab-status">Đang Diễn Ra</div>
+          </a>
+        </li>
+        <li class="flex-fill">
+          <a class="tab-link d-block p-2" href="#">
+            <div class="tab-time">17:00</div>
+            <div class="tab-status">Sắp Diễn Ra</div>
+          </a>
+        </li>
+        <li class="flex-fill">
+          <a class="tab-link d-block p-2" href="#">
+            <div class="tab-time">19:00</div>
+            <div class="tab-status">Sắp Diễn Ra</div>
+          </a>
+        </li>
+        <li class="flex-fill">
+          <a class="tab-link d-block p-2" href="#">
+            <div class="tab-time">21:00</div>
+            <div class="tab-status">Sắp Diễn Ra</div>
+          </a>
+        </li>
+        <li class="flex-fill">
+          <a class="tab-link d-block p-2" href="#">
+            <div class="tab-time">00:00</div>
+            <div class="tab-status">Ngày Mai</div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="flash-sale-products-section" class="my-4 bg-white ">
+        <!-- FILTER BAR -->
+        <div class="d-flex flex-wrap gap-2 p-3">
+          <!-- Nút DEAL Giá Sốc -->
+          <button type="button" class="btn btn-sm btn-outline-danger" id="dealBtn">
+            DEAL Giá Sốc
+          </button>
+          <button type="button" class="btn btn-outline-danger btn-sm" data-hot="true">Hot</button>
+          <button type="button" class="btn btn-outline-danger btn-sm service-filter-btn"
+            data-service="Miễn phí vận chuyển">Free Ship</button>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="mysteryBagBtn">Túi Mù</button>
+
+          <!-- Nút menu sidebar (chỉ hiện mobile & tablet) -->
+          <button class="btn d-lg-none ms-auto px-3" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasSidebar"
+            style="background-color:#F68B1E; color:#fff; border-radius:20px; font-size:14px; padding:6px 12px; display:flex; align-items:center; gap:4px;">
+            <i class="bi bi-funnel-fill"></i>
+       
+          </button>
+        </div>
+
+    </section>
+
+    <section id="flash-sale-main-section" class="my-4">
+      
+        <div class="row">
+          <!-- Sidebar  cho desktop-->
+          <div class="col-lg-3 d-none d-lg-block">
+            <aside class="sidebar-filters scroll">
+              <!-- DANH MỤC TÌM KIẾM -->
+              <div class="filter-title">DANH MỤC TÌM KIẾM</div>
+              <!-- NƠI BÁN -->
+              <div class="mb-3">
+                <div class="filter-title">NƠI BÁN</div>
+                <div class="size-list scroll" id="sellerList" style="max-height:120px;overflow:auto;">
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat1" type="checkbox" value="Hà Nội">
+                    <label class="form-check-label" for="cat1">Hà Nội</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat2" type="checkbox" value="Nghệ An">
+                    <label class="form-check-label" for="cat2">Nghệ An</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat3" type="checkbox" value="Thanh Hóa">
+                    <label class="form-check-label" for="cat3">Thanh Hóa</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat4" type="checkbox" value="Móng Cái">
+                    <label class="form-check-label" for="cat4">Lạng Sơn</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat5" type="checkbox" value="Việt Trì">
+                    <label class="form-check-label" for="cat5">Việt Trì</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat6" type="checkbox" value="Phú Thọ">
+                    <label class="form-check-label" for="cat6">Tp.HCM</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat7" type="checkbox" value="Hải Dương">
+                    <label class="form-check-label" for="cat7">Hải Dương</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input location-filter" id="cat8" type="checkbox" value="Đà Nẵng">
+                    <label class="form-check-label" for="cat8">Đà Nẵng</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- GIAO HÀNG -->
+              <div class="mb-3">
+                <div class="filter-title">Hình thức vận chuyển</div>
+                <div class="size-list scroll" id="deliveryList" style="max-height:120px;overflow:auto;">
+                  <div class="form-check">
+                    <input class="form-check-input delivery-filter" id="dFast" type="checkbox" value="Giao nhanh">
+                    <label for="dFast">Giao nhanh</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input delivery-filter" id="dStandard" type="checkbox"
+                      value="Giao tiết kiệm">
+                    <label for="dStandard">Giao tiết kiệm</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input delivery-filter" id="dFree" type="checkbox" value="Giao tiêu chuẩn">
+                    <label for="dFree">Giao tiêu chuẩn</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- THƯƠNG HIỆU -->
+              <div class="mb-3">
+                <div class="filter-title">THƯƠNG HIỆU</div>
+                <div class="size-list scroll" id="brandList" style="max-height:120px;overflow:auto;">
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" id="b1" type="checkbox" value="Chanel">
+                    <label for="b1">Chanel</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" id="b2" type="checkbox" value="Gucci">
+                    <label for="b2">Gucci</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" id="b3" type="checkbox" value="Dior">
+                    <label for="b3">Dior</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" id="b4" type="checkbox" value="Louis Vuitton">
+                    <label for="b4">Louis Vuitton</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input brand-filter" id="b5" type="checkbox" value="Apple">
+                    <label for="b5">Apple</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Loại mặt hàng -->
+              <div class="mb-3">
+                <div class="filter-title">Loại mặt hàng</div>
+
+
+                <div class="form-check">
+                  <input class="form-check-input category-filter" type="radio" name="category" id="d1"
+                    value="Thể thao & Du lịch">
+                  <label for="d1">Thể thao & Du lịch</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input category-filter" type="radio" name="category" id="d2"
+                    value="Nhà cửa & Đời sống">
+                  <label for="d2">Nhà cửa & Đời sống</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input category-filter" type="radio" name="category" id="d3"
+                    value="Oto & Xe Máy & Xe Đạp">
+                  <label for="d3">Oto & Xe Máy & Xe Đạp</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input category-filter" type="radio" name="category" id="d4" value="Đồ Chơi">
+                  <label for="d4">Đồ Chơi</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input category-filter" type="radio" name="category" id="d5"
+                    value="Thời Trang">
+                  <label for="d5">Thời Trang</label>
+                </div>
+              </div>
+
+              <!-- ĐÁNH GIÁ -->
+              <div class="mb-3">
+                <div class="filter-title">Đánh giá sản phẩm</div>
+                <div class="form-check">
+                  <input class="form-check-input rating-filter" type="radio" name="rating" id="r1" value="5">
+                  <label class="form-check-label" for="r1">
+                    <span class="stars">★★★★★</span> trở lên
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input rating-filter" type="radio" name="rating" id="r2" value="4">
+                  <label class="form-check-label" for="r2">
+                    <span class="stars">★★★★</span> trở lên
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input rating-filter" type="radio" name="rating" id="r3" value="3">
+                  <label class="form-check-label" for="r3">
+                    <span class="stars">★★★</span> trở lên
+                  </label>
+                </div>
+              </div>
+
+              <!-- KHOẢNG GIÁ -->
+              <div class="mb-3">
+                <div class="filter-title">Khoảng Giá</div>
+                <div class="row g-2 align-items-center">
+                  <div class="col-6">
+                    <input type="number" id="minPrice" class="form-control" placeholder="Từ (₫)">
+                  </div>
+                  <div class="col-6">
+                    <input type="number" id="maxPrice" class="form-control" placeholder="Đến (₫)">
+                  </div>
+                </div>
+                <button id="applyPrice" class="btn btn-sm btn-outline-primary mt-2 w-100">Áp dụng</button>
+              </div>
+              <!-- Nút hủy chọn -->
+              <div class="mb-3 text-center">
+                <button type="button" id="resetFiltersDesktop" class="btn btn-outline-danger btn-sm w-100">
+                  Hủy chọn
+                </button>
+              </div>
+          </div>
+          <!-- Sidebar Offcanvas (mobile + tablet) -->
+          <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSidebar">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title">Bộ lọc sản phẩm</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body scroll ">
+              <aside class="sidebar-filters scroll">
+
+                <!-- NƠI BÁN -->
+                <div class="mb-3">
+                  <div class="filter-title">NƠI BÁN</div>
+                  <div class="size-list scroll" id="sellerList" style="max-height:120px;overflow:auto;">
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat1" type="checkbox" value="Hà Nội">
+                      <label class="form-check-label" for="cat1">Hà Nội</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat2" type="checkbox" value="Nghệ An">
+                      <label class="form-check-label" for="cat2">Nghệ An</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat3" type="checkbox" value="Thanh Hóa">
+                      <label class="form-check-label" for="cat3">Thanh Hóa</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat4" type="checkbox" value="Móng Cái">
+                      <label class="form-check-label" for="cat4">Lạng Sơn</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat5" type="checkbox" value="Việt Trì">
+                      <label class="form-check-label" for="cat5">Việt Trì</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat6" type="checkbox" value="Phú Thọ">
+                      <label class="form-check-label" for="cat6">Tp.HCM</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat7" type="checkbox" value="Hải Dương">
+                      <label class="form-check-label" for="cat7">Hải Dương</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input location-filter" id="cat8" type="checkbox" value="Đà Nẵng">
+                      <label class="form-check-label" for="cat8">Đà Nẵng</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- GIAO HÀNG -->
+                <div class="mb-3">
+                  <div class="filter-title">Hình thức vận chuyển</div>
+                  <div class="size-list scroll" id="deliveryList" style="max-height:120px;overflow:auto;">
+                    <div class="form-check">
+                      <input class="form-check-input delivery-filter" id="dFast" type="checkbox" value="Giao nhanh">
+                      <label for="dFast">Giao nhanh</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input delivery-filter" id="dStandard" type="checkbox"
+                        value="Giao tiết kiệm">
+                      <label for="dStandard">Giao tiết kiệm</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input delivery-filter" id="dFree" type="checkbox"
+                        value="Giao tiêu chuẩn">
+                      <label for="dFree">Giao tiêu chuẩn</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- THƯƠNG HIỆU -->
+                <div class="mb-3">
+                  <div class="filter-title">THƯƠNG HIỆU</div>
+                  <div class="size-list scroll" id="brandList" style="max-height:120px;overflow:auto;">
+                    <div class="form-check">
+                      <input class="form-check-input brand-filter" id="b1" type="checkbox" value="Chanel">
+                      <label for="b1">Chanel</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input brand-filter" id="b2" type="checkbox" value="Gucci">
+                      <label for="b2">Gucci</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input brand-filter" id="b3" type="checkbox" value="Dior">
+                      <label for="b3">Dior</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input brand-filter" id="b4" type="checkbox" value="Louis Vuitton">
+                      <label for="b4">Louis Vuitton</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input brand-filter" id="b5" type="checkbox" value="Apple">
+                      <label for="b5">Apple</label>
+                    </div>
+                  </div>
+                </div>
+                <!-- Loại mặt hàng -->
+                <div class="mb-3">
+                  <div class="filter-title">Loại mặt hàng</div>
+                  <div class="form-check">
+                    <input class="form-check-input category-filter" type="radio" name="category" id="d1"
+                      value="Thể thao & Du lịch">
+                    <label for="d1">Thể thao & Du lịch</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-filter" type="radio" name="category" id="d2"
+                      value="Nhà cửa & Đời sống">
+                    <label for="d2">Nhà cửa & Đời sống</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-filter" type="radio" name="category" id="d3"
+                      value="Oto & Xe Máy & Xe Đạp">
+                    <label for="d3">Oto & Xe Máy & Xe Đạp</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-filter" type="radio" name="category" id="d4"
+                      value="Đồ Chơi">
+                    <label for="d4">Đồ Chơi</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-filter" type="radio" name="category" id="d5"
+                      value="Thời Trang">
+                    <label for="d5">Thời Trang</label>
+                  </div>
+                </div>
+
+                <!-- ĐÁNH GIÁ -->
+                <div class="mb-3">
+                  <div class="filter-title">Đánh giá sản phẩm</div>
+                  <div class="form-check">
+                    <input class="form-check-input rating-filter" type="radio" name="rating" id="r1" value="5">
+                    <label class="form-check-label" for="r1">
+                      <span class="stars">★★★★★</span> trở lên
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input rating-filter" type="radio" name="rating" id="r2" value="4">
+                    <label class="form-check-label" for="r2">
+                      <span class="stars">★★★★</span> trở lên
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input rating-filter" type="radio" name="rating" id="r3" value="3">
+                    <label class="form-check-label" for="r3">
+                      <span class="stars">★★★</span> trở lên
+                    </label>
+                  </div>
+                </div>
+
+                <!-- KHOẢNG GIÁ -->
+                <div class="mb-3">
+                  <div class="filter-title">Khoảng Giá</div>
+                  <div class="row g-2 align-items-center">
+                    <div class="col-6">
+                      <input type="number" id="minPrice" class="form-control" placeholder="Từ (₫)">
+                    </div>
+                    <div class="col-6">
+                      <input type="number" id="maxPrice" class="form-control" placeholder="Đến (₫)">
+                    </div>
+                  </div>
+                  <button id="applyPrice" class="btn btn-sm btn-outline-primary mt-2 w-100">Áp dụng</button>
+                </div>
+
+                <!-- Nút hủy chọn -->
+                <div class="mb-3 text-center">
+                  <button type="button" id="resetFiltersMobile" class="btn btn-outline-danger btn-sm w-100">
+                    Hủy chọn
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <!-- Flash Products -->
+          <div class="col-lg-9 bg-white py-4 px-3" >
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5>Flash Sales <span class="badge bg-danger">🔥</span></h5>
+              <div class="countdown" id="countdown"></div>
+            </div>
+            <!-- DANH SÁCH SẢN PHẨM -->
+            <div class="row row-cols-2 row-cols-md-3 row-cols-xxl-5 gx-1 gy-2">
+
+              <!-- SP1 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Hà Nội" data-hot="true"
+                  data-brand="Apple" data-category="Thời Trang" data-rating="5" data-deal="true" data-price="128499">
+                  <img src="./imgs/somi.png" class="card-img-top" alt="SP1">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Áo sơ mi cao cấp</p>
+                    <div class="product-stars">★★★★★</div>
+                    <div class="fw-bold text-danger">128,499đ</div>
+                    <div class="text-secondary text-decoration-line-through small">140,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 49 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:60%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP2 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Tp.HCM" data-brand="Chanel"
+                  data-category="Đồ Chơi" data-rating="4" data-delivery="Giao tiết kiệm" data-deal="false">
+                  <img src="./image copy 6.png" class="card-img-top" alt="SP2">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Quần jean nam</p>
+                    <div class="product-stars">★★★★☆</div>
+                    <div class="fw-bold text-danger">220,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">280,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 30 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:40%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP3 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Đà Nẵng" data-brand="Gucci"
+                  data-category="Oto & Xe Máy & Xe Đạp" data-rating="3" data-delivery="Giao nhanh">
+                  <img src="./image copy 7.png" class="card-img-top" alt="SP3">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Giày sneaker trắng</p>
+                    <div class="product-stars">★★★☆☆</div>
+                    <div class="fw-bold text-danger">450,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">520,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 15 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:75%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP4 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Cần Thơ" data-brand="Dior"
+                  data-category="Nhà cửa & Đời sống" data-rating="4" data-delivery="Giao tiêu chuẩn"
+                  data-price="400000">
+                  <img src="./imgs/tuisach.png" class="card-img-top" alt="SP4">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Túi xách thời trang</p>
+                    <div class="product-stars">★★★★☆</div>
+                    <div class="fw-bold text-danger">370,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">410,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 25 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:50%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP5 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Hà Nội" data-brand="Louis Vuitton"
+                  data-category="Thể thao & Du lịch" data-rating="5">
+                  <img src="./image copy 9.png" class="card-img-top" alt="SP5">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Áo khoác mùa đông</p>
+                    <div class="product-stars">★★★★★</div>
+                    <div class="fw-bold text-danger">650,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">780,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 12 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:85%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP1 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Hà Nội" data-hot="true"
+                  data-brand="Apple" data-category="Thời Trang" data-rating="5" data-deal="true" data-price="128499">
+                  <img src="./imgs/somi.png" class="card-img-top" alt="SP1">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Áo sơ mi cao cấp</p>
+                    <div class="product-stars">★★★★★</div>
+                    <div class="fw-bold text-danger">128,499đ</div>
+                    <div class="text-secondary text-decoration-line-through small">140,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 49 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:60%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP2 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Nghệ An" data-brand="Chanel"
+                  data-category="Đồ Chơi" data-rating="4" data-delivery="Giao tiết kiệm" data-deal="false"
+                  data-price="280000">
+                  <img src="./imgs/quan.png" class="card-img-top" alt="SP2">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Quần jean nam</p>
+                    <div class="product-stars">★★★★☆</div>
+                    <div class="fw-bold text-danger">220,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">280,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 30 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:40%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP3 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Đà Nẵng" data-brand="Gucci"
+                  data-category="Oto & Xe Máy & Xe Đạp" data-rating="3" data-delivery="Giao nhanh" data-price="520000">
+                  <img src="./imgs/giay.png" class="card-img-top" alt="SP3">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Giày sneaker trắng</p>
+                    <div class="product-stars">★★★☆☆</div>
+                    <div class="fw-bold text-danger">450,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">520,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 15 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:75%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP4 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Cần Thơ" data-brand="Dior"
+                  data-category="Nhà cửa & Đời sống" data-rating="4" data-delivery="Giao tiêu chuẩn"
+                  data-price="410000">
+                  <img src="./imgs/tuisach.png" class="card-img-top" alt="SP4">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Túi xách thời trang</p>
+                    <div class="product-stars">★★★★☆</div>
+                    <div class="fw-bold text-danger">370,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">410,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 25 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:50%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SP5 -->
+              <div class="col">
+                <div class="card h-100 border-0 shadow product-card" data-location="Hà Nội" data-brand="Louis Vuitton"
+                  data-category="Thể thao & Du lịch" data-rating="5" data-service="Miễn phí vận chuyển"
+                  data-price="650000">
+                  <img src="./imgs/áokhoac.png" class="card-img-top" alt="SP5">
+                  <div class="card-body p-2">
+                    <p class="fw-medium mb-1 text-truncate">Áo khoác mùa đông</p>
+                    <div class="product-stars">★★★★★</div>
+                    <div class="fw-bold text-danger">650,000đ</div>
+                    <div class="text-secondary text-decoration-line-through small">780,000đ</div>
+                    <p class="text-muted small mb-1">Còn lại 12 sản phẩm</p>
+                    <div class="progress" style="height:4px;">
+                      <div class="progress-bar bg-warning" style="width:85%"></div>
+                    </div>
+                    <div class="d-flex mt-2">
+                      <!-- Nút Mua ngay -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:8; border-top-right-radius:0; border-bottom-right-radius:0; border-right:1px solid #fff;">
+                        Mua ngay
+                      </button>
+
+                      <!-- Nút Giỏ hàng -->
+                      <button class="add-cart-btn w-100 mt-2"
+                        style="flex:2; border-top-left-radius:0; border-bottom-left-radius:0;">
+                        <i class="bi bi-cart fs-5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+    </section>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Lấy các filter ---
+        const locationCheckboxes = document.querySelectorAll(".location-filter");
+        const categoryRadios = document.querySelectorAll(".category-filter");
+        const brandCheckboxes = document.querySelectorAll(".brand-filter");
+        const serviceCheckboxes = document.querySelectorAll(".service-filter");
+        const deliveryCheckboxes = document.querySelectorAll(".delivery-filter");
+        const officialCheckbox = document.querySelector(".official-filter");
+        const ratingFilters = document.querySelectorAll(".rating-filter");
+        const minPriceInput = document.getElementById("minPrice");
+        const maxPriceInput = document.getElementById("maxPrice");
+
+        // --- Buttons ---
+        const hotBtn = document.querySelector('[data-hot]');
+        const dealBtn = document.getElementById("dealBtn");
+        const mysteryBagBtn = document.getElementById("mysteryBagBtn");
+        const freeShipBtn = document.querySelector('[data-service="Miễn phí vận chuyển"]');
+
+        // --- Sản phẩm ---
+        const products = document.querySelectorAll(".product-card");
+
+        // Trạng thái toggle
+        let hotActive = false;
+        let dealActive = false;
+        let mysteryActive = false;
+
+        function applyFilters(reset = false) {
+          if (reset) {
+            products.forEach(p => p.parentElement.style.display = "block");
+            hotActive = false;
+            dealActive = false;
+            mysteryActive = false;
+            freeShipBtn?.classList.remove("active");
+            if (officialCheckbox) officialCheckbox.checked = false;
+            locationCheckboxes.forEach(cb => cb.checked = false);
+            categoryRadios.forEach(r => r.checked = false);
+            brandCheckboxes.forEach(cb => cb.checked = false);
+            serviceCheckboxes.forEach(cb => cb.checked = false);
+            deliveryCheckboxes.forEach(cb => cb.checked = false);
+            if (minPriceInput) minPriceInput.value = "";
+            if (maxPriceInput) maxPriceInput.value = "";
+            ratingFilters.forEach(r => r.checked = false);
+            return;
+          }
+
+          const selectedLocations = Array.from(locationCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+          const selectedCategory = Array.from(categoryRadios).find(r => r.checked)?.value || "";
+          const selectedBrands = Array.from(brandCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+          let selectedServices = Array.from(serviceCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+          const selectedDelivery = Array.from(deliveryCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+          const officialActive = officialCheckbox?.checked || false;
+          const minPrice = parseInt(minPriceInput?.value) || 0;
+          const maxPrice = parseInt(maxPriceInput?.value) || 0;
+          const selectedRating = Array.from(ratingFilters).find(r => r.checked)?.value || 0;
+
+          if (freeShipBtn?.classList.contains("active")) {
+            if (!selectedServices.includes("Miễn phí vận chuyển")) selectedServices.push("Miễn phí vận chuyển");
+          }
+
+          products.forEach(product => {
+            const pLocation = product.dataset.location || "";
+            const pCategory = product.dataset.category || "";
+            const pBrand = product.dataset.brand || "";
+            const pServices = product.dataset.service?.split(",") || [];
+            const pDelivery = product.dataset.delivery || "";
+            const pPrice = parseInt(product.dataset.price) || 0;
+            const pRating = parseInt(product.dataset.rating) || 0;
+            const pHot = product.dataset.hot === "true";
+            const pDeal = product.dataset.deal === "true";
+
+            const matchLocation = selectedLocations.length === 0 || selectedLocations.includes(pLocation);
+            const matchCategory = selectedCategory === "" || selectedCategory === pCategory;
+            const matchBrand = selectedBrands.length === 0 || selectedBrands.includes(pBrand);
+            const matchService = selectedServices.length === 0 || selectedServices.some(s => pServices.includes(s));
+            const matchDelivery = selectedDelivery.length === 0 || selectedDelivery.includes(pDelivery);
+            const matchPrice = (!minPrice || pPrice >= minPrice) && (!maxPrice || pPrice <= maxPrice);
+            const matchRating = !selectedRating || pRating >= parseInt(selectedRating);
+            const matchOfficial = !officialActive || pBrand !== "";
+
+            let visible = matchLocation && matchCategory && matchBrand && matchService && matchDelivery && matchPrice && matchRating && matchOfficial;
+
+            if (hotActive) visible = visible && pHot;
+            if (dealActive) visible = visible && pDeal;
+
+            product.parentElement.style.display = visible ? "block" : "none";
+          });
+
+          if (mysteryActive) {
+            const visibleProducts = Array.from(products).filter(p => p.parentElement.style.display !== "none");
+            if (visibleProducts.length > 0) {
+              const randomIndex = Math.floor(Math.random() * visibleProducts.length);
+              products.forEach(p => p.parentElement.style.display = "none");
+              visibleProducts[randomIndex].parentElement.style.display = "block";
+            }
+          }
+        }
+
+        // Reset tất cả filter
+        document.getElementById("resetFilters")?.addEventListener("click", () => {
+          applyFilters(true);
+        });
+
+        // Chạy lần đầu
+        applyFilters();
+
+        // ================== CHẶN NHẬP SAI Ở Ô GIÁ ==================
+        function validatePriceInput(input) {
+          input.addEventListener("input", () => {
+            // Loại bỏ ký tự không phải số
+            input.value = input.value.replace(/[^0-9]/g, "");
+
+            // Ngăn số âm
+            if (parseInt(input.value) < 0) {
+              input.value = "";
+            }
+
+            applyFilters();
+          });
+        }
+
+        if (minPriceInput) validatePriceInput(minPriceInput);
+        if (maxPriceInput) validatePriceInput(maxPriceInput);
+
+        // --- Gắn sự kiện ---
+        locationCheckboxes.forEach(cb => cb.addEventListener("change", () => applyFilters()));
+        categoryRadios.forEach(r => r.addEventListener("change", () => applyFilters()));
+        brandCheckboxes.forEach(cb => cb.addEventListener("change", () => applyFilters()));
+        serviceCheckboxes.forEach(cb => cb.addEventListener("change", () => applyFilters()));
+        deliveryCheckboxes.forEach(cb => cb.addEventListener("change", () => applyFilters()));
+        if (officialCheckbox) officialCheckbox.addEventListener("change", () => applyFilters());
+        ratingFilters.forEach(r => r.addEventListener("change", () => applyFilters()));
+
+        minPriceInput?.addEventListener("input", () => applyFilters());
+        maxPriceInput?.addEventListener("input", () => applyFilters());
+
+        hotBtn?.addEventListener("click", () => {
+          hotActive = !hotActive;
+          dealActive = false;
+          mysteryActive = false;
+          applyFilters();
+        });
+
+        dealBtn?.addEventListener("click", () => {
+          dealActive = !dealActive;
+          hotActive = false;
+          mysteryActive = false;
+          applyFilters();
+        });
+
+        mysteryBagBtn?.addEventListener("click", () => {
+          mysteryActive = !mysteryActive;
+          hotActive = false;
+          dealActive = false;
+          applyFilters();
+        });
+
+        freeShipBtn?.addEventListener("click", () => {
+          freeShipBtn.classList.toggle("active");
+          applyFilters();
+        });
+
+        // ✅ Reset cho cả 2 sidebar
+        document.querySelectorAll("#resetFiltersDesktop, #resetFiltersMobile").forEach(btn => {
+          btn.addEventListener("click", () => {
+            applyFilters(true);
+          });
+        });
+
+        applyFilters();
+      });
+
+      // JS: Đóng sidebar mobile/tablet khi bấm Hủy chọn
+      document.getElementById("resetFiltersMobile")?.addEventListener("click", () => {
+        const offcanvasEl = document.getElementById("offcanvasMenu"); // ID Offcanvas của bạn
+        if (offcanvasEl) {
+          const offcanvasInstance = bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl);
+          offcanvasInstance.hide(); // ✅ Đóng sidebar
+        }
+      });
+
+      // thời gian sale
+      // =================== COUNTDOWN ===================
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Thời gian ban đầu: 2 giờ (7200 giây)
+        let countdownTime = 2 * 60 * 60;
+
+        // --- Lấy các ô hiển thị
+        const daysBox = document.querySelector(".flash-sale-header .text-center:nth-child(1) .time-box");
+        const hoursBox = document.querySelector(".flash-sale-header .text-center:nth-child(2) .time-box");
+        const minutesBox = document.querySelector(".flash-sale-header .text-center:nth-child(3) .time-box");
+        const secondsBox = document.querySelector(".flash-sale-header .text-center:nth-child(4) .time-box");
+
+        function updateCountdown() {
+          let days = Math.floor(countdownTime / (24 * 60 * 60));
+          let hours = Math.floor((countdownTime % (24 * 60 * 60)) / 3600);
+          let minutes = Math.floor((countdownTime % 3600) / 60);
+          let seconds = countdownTime % 60;
+
+          // Hiển thị ra giao diện
+          daysBox.textContent = String(days).padStart(2, "0");
+          hoursBox.textContent = String(hours).padStart(2, "0");
+          minutesBox.textContent = String(minutes).padStart(2, "0");
+          secondsBox.textContent = String(seconds).padStart(2, "0");
+
+          // Giảm thời gian
+          if (countdownTime > 0) {
+            countdownTime--;
+          } else {
+            clearInterval(timer);
+          }
+        }
+
+        // Cập nhật ngay khi load
+        updateCountdown();
+        // Chạy mỗi giây
+        const timer = setInterval(updateCountdown, 1000);
+      });
+
+      // =================== FLASH SALE TABS ===================
+      const tabs = document.querySelectorAll(".flash-tabs .tab-link");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          // Xóa active ở tất cả tab
+          tabs.forEach((t) => t.classList.remove("active"));
+
+          // Gán active cho tab được bấm
+          this.classList.add("active");
+
+          // Đổi trạng thái text
+          tabs.forEach((t) => {
+            const status = t.querySelector(".tab-status");
+            if (t.classList.contains("active")) {
+              status.textContent = "Đang Diễn Ra";
+            } else {
+              status.textContent = "Sắp Diễn Ra";
+            }
+          });
+        });
+      });
+
+    </script>
+ <footer>
+    <div id="footer"></div>
+    <script>
+      fetch("footer.html")
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById("footer").innerHTML = data;
+        });
+    </script>
+  </footer>
+</body>
+
+</html>

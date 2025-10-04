@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .navbar-custom {
+            background-color: #F7F6F5;
+
+        }
+          #search {
+            background-color: #F7F6F5;
+            padding: 5px 20px;
+            box-shadow: 2px 5px 11px rgba(0, 0, 0, 0.2);
+            height: 40px; 
+        }
+
+        .search-btn {
+            background-color: #ff6600 !important;
+            color: #fff !important;
+            border: none;
+            box-shadow: 2px 7px 5px rgba(0, 0, 0, 0.2);
+            
+        }
+
+        .search-btn:hover {
+            background-color: #e65c00;
+        }
+
+        .nav-icons i {
+            font-size: 18px;
+            margin-right: 5px;
+        }
+
+        .offcanvas-header {
+            border-bottom: 1px solid #ddd;
+        }
+
+        @media (min-width: 992px) {
+            .dropdown:hover .dropdown-menu {
+                display: block;
+                margin-top: 0;
+                left: -30px !important;
+            }
+        }
+
+
+        .offcanvas-body a {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            font-size: 16px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .offcanvas-body a i {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .navbar-brand img {
+            max-height: 90px;
+            /* ảnh không cao quá 60px */
+            height: auto;
+            width: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class=" navbar-custom mb-3 pb-2">
+        <div class="container">
+            <div class="row ">
+                <div class="col-12 col-lg-2">
+                    <div class="row ">
+                        <div class="col-4 col-lg-0">
+                            <!-- Nút menu mobile -->
+                            <button class="btn d-lg-none me-2" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+                                <i class="bi bi-list" style="font-size: 28px;"></i>
+                            </button>
+                        </div>
+                        <div class="col-4 col-lg-12">
+                            <a class="navbar-brand m-0 me-lg-5 d-flex p-0 justify-content-center align-items-center mb-2"
+                                href="home.html">
+                                <img class="img-fluid " src="../images/logo1.jpg" alt="Hovi Mart"
+                                    style="max-height: 70px;">
+                            </a>
+                        </div>
+                        <div class="col-4 col-lg-0 d-flex justify-content-center">
+                            <!-- Icon tài khoản mobile -->
+                            <a class="d-flex d-lg-none ms-4 me-3 " href="thong-tin.html">
+                                <i class="bi bi-person text-black" style="font-size: 30px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class=" col-lg-10 d-none d-lg-block">
+                    <div class="row">
+                        <div class="d-md-none col-lg-12 d-none d-lg-flex justify-content-end gap-5 w-100 nav-icons"
+                            style="max-height: 20px;">
+                            <a href="thong-bao.html" class="text-decoration-none text-dark" style="max-height: 10px;">
+                                <i class="bi bi-bell fs-6"></i> Thông báo
+                            </a>
+                            <a href="tro-giup.html" class="text-decoration-none text-dark" style="max-height: 10px;">
+                                <i class="bi bi-question-circle fs-6"></i> Trợ giúp
+                            </a>
+                            <div class="dropdown">
+                                <a class="text-decoration-none text-dark dropdown-toggle" href="#" id="dropdownAccount"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person fs-6"></i> Tài khoản
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownAccount">
+                                    <li><a class="dropdown-item" href="thong-tin.html">Thông tin cá nhân</a></li>
+                                    <li><a class="dropdown-item" href="don-hang.html">Đơn hàng</a></li>
+                                    <li><a class="dropdown-item" href="yeu-thich.html">Sản phẩm yêu thích</a></li>
+                                    <li><a class="dropdown-item" href="Kynhap.html">Đăng nhập</a></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12 d-lg-flex align-items-center justify-content-between w-100 bottom-row "
+                            style="max-height: 70px;">
+                            <form class="d-md-flex flex-grow-1 search-bar mx-3">
+                                <input class="Search form-control flex-grow-1 " type="search" name="search" id="search"
+                                    placeholder="Tìm kiếm sản phẩm, thương hiệu và danh mục" aria-label="Search">
+                                <button class="search-btn ms-2 text-nowrap rounded-2" type="submit">Tìm kiếm</button>
+                            </form>
+                            <!-- Giỏ hàng -->
+                            <div class="ms-4 d-none d-flex">
+                                <span><i class="bi bi-cart" style="font-size: 30px;"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Offcanvas Menu (hiện khi bấm nút menu ở sm/md) -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+            <div class="offcanvas-header">
+                <h5 id="offcanvasMenuLabel">Menu</h5>
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body section-title">
+                <a href="thong-bao.html"><i class="bi bi-bell"></i> Thông báo</a>
+                <a href="tro-giup.html"><i class="bi bi-question-circle"></i> Trợ giúp</a>
+                <a href="thong-tin.html"><i class="bi bi-person"></i> Thông tin cá nhân</a>
+                <a href="yeu-thich.html"><i class="bi bi-cart"></i> Giỏ hàng</a>
+                <a href="don-hang.html"><i class="bi bi-box"></i> Đơn hàng</a>
+                <a href="yeu-thich.html"><i class="bi bi-heart"></i> Sản phẩm yêu thích</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Bootstrap Icon CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
